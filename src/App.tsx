@@ -2,12 +2,21 @@ import { Route, Routes } from "react-router";
 import "./App.css";
 import { Link } from "react-router";
 import { logout, login, useAppDispatch, useAppSelector } from "./store.ts";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { Navigate } from "react-router";
 import { fetchPostsThunk } from "./api.ts";
 
+const LazyHi = lazy(() => import("./lazy-hi.tsx"));
+
 function Home() {
-  return <h1>Home</h1>;
+  return (
+    <>
+      <Suspense fallback={<p>Loading...</p>}>
+        <LazyHi />
+      </Suspense>
+      <h1>Home</h1>
+    </>
+  );
 }
 
 function AboutUs() {
